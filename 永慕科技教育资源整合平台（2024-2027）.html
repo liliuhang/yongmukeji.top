@@ -2,13 +2,19 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>页面已升级中-正在重定向</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="icon" href="https://hive.forms.usercontent.microsoft/Images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/fe1565ec-02bf-4b26-800f-b6b659adee28" type="image/png">
+    <title>页面已升级-正在重定向</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
         }
 
         body {
@@ -18,10 +24,18 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .page-main {
+            flex: 1 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 20px;
+            padding: 20px 20px 40px;
         }
 
         .loader {
@@ -55,15 +69,96 @@
             color: #999;
             margin-top: 10px;
         }
+
+        .footer {
+            width: 100%;
+            flex-shrink: 0;
+            background-color: #1565c0;
+            color: #fff;
+            text-align: center;
+            padding: 14px 12px calc(14px + env(safe-area-inset-bottom));
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+
+        .footer a {
+            display: inline;
+            padding: 0;
+            color: #fff;
+            text-decoration: none;
+            font-size: 13px;
+            border: none;
+        }
+
+        .footer a:hover,
+        .footer a:active {
+            color: #ffe082;
+            text-decoration: underline;
+        }
+
+        .footer .sep {
+            display: inline-block;
+            margin: 0 6px;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .footer .beian-icon {
+            width: 14px;
+            height: 15px;
+            vertical-align: -2px;
+            margin-right: 3px;
+            border: 0;
+        }
+
+        @media (max-width: 480px) {
+            .footer,
+            .footer a {
+                font-size: 12px;
+            }
+            .footer .sep {
+                margin: 0 3px;
+            }
+            .footer .beian-icon {
+                width: 13px;
+                height: 14px;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="loader"></div>
-    <h2 class="title">该网页已升级</h2>
-    <p class="desc">正在为您自动重定向到最新页面...</p>
-    <p class="count" id="count">3 秒后跳转</p>
+    <div class="page-main">
+        <div class="loader"></div>
+        <h2 class="title">该网页已升级</h2>
+        <p class="desc">正在为您自动重定向到最新页面...</p>
+        <p class="count" id="count">3 秒后跳转</p>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025-<span id="year"></span> 昆明昆象云科技有限责任公司 版权所有</p>
+        <p>
+            <a href="https://kunxy.top" target="_blank" rel="noopener noreferrer">昆象云科技官网</a>
+            <span class="sep">｜</span>
+            <a href="https://daohang.yongmukeji.top" target="_blank" rel="noopener noreferrer">昆象云科技网站导航</a>
+            <span class="sep">｜</span>
+            <a href="https://yongmukeji.top" target="_blank" rel="noopener noreferrer">永慕智创软件工作室官网</a>
+        </p>
+        <p>
+            <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">滇ICP备2026002967号</a>
+        </p>
+        <p>
+            <img class="beian-icon" src="https://beian.mps.gov.cn/img/logo01.dd7ff50e.png" alt="公安备案图标">
+            <a href="https://beian.mps.gov.cn/#/query/webSearch?code=53011202001720" target="_blank" rel="noopener noreferrer">滇公网安备53011202001720号</a>            <a href="https://beian.mps.gov.cn/#/query/webSearch?code=53011202001732" target="_blank" rel="noopener noreferrer">滇公网安备53011202001732号</a>
+        </p>
+    </footer>
 
     <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 跳转目标地址
         const targetUrl = "https://gaokao.yongmukeji.top";
         let count = 3;
         const countEl = document.getElementById("count");
